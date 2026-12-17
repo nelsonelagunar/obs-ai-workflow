@@ -16,7 +16,7 @@ console = Console()
 def main():
     """
     obs-ai-workflow: Automated video editing for OBS Studio on Linux.
-    
+
     Grabación, transcripción y edición de video con IA.
     """
     pass
@@ -28,14 +28,14 @@ def main():
 def init(project_name, path):
     """
     Inicializar un nuevo proyecto de video.
-    
+
     Ejemplo: obs-ai init mi-tutorial
     """
     from obs_ai.services.recorder import ProjectInitializer
-    
+
     initializer = ProjectInitializer()
     project_path = initializer.create_project(project_name, base_path=path)
-    
+
     console.print(Panel.fit(
         f"[green]✓[/green] Proyecto creado: [bold]{project_path}[/bold]\n\n"
         f"Siguientes pasos:\n"
@@ -60,9 +60,9 @@ def record():
 def start():
     """Iniciar grabación de un nuevo clip."""
     from obs_ai.services.recorder import OBSController
-    
+
     controller = OBSController()
-    
+
     try:
         controller.connect()
         clip_dir = controller.start_recording()
@@ -84,9 +84,9 @@ def start():
 def stop():
     """Detener grabación del clip actual."""
     from obs_ai.services.recorder import OBSController
-    
+
     controller = OBSController()
-    
+
     try:
         controller.connect()
         clip_info = controller.stop_recording()
@@ -110,13 +110,13 @@ def stop():
 def status():
     """Verificar estado de la grabación."""
     from obs_ai.services.recorder import OBSController
-    
+
     controller = OBSController()
-    
+
     try:
         controller.connect()
         is_recording = controller.get_recording_status()
-        
+
         if is_recording:
             console.print("[red]🔴 OBS está grabando[/red]")
         else:
@@ -137,9 +137,9 @@ def transcribe(all_clips, clip, language):
     Transcribir clips de video a subtítulos.
     """
     from obs_ai.services.transcriber import WhisperTranscriber
-    
-    transcriber = WhisperTranscriber(language=language)
-    
+
+    WhisperTranscriber(language=language)
+
     if all_clips:
         console.print("[bold]Transcribiendo todos los clips...[/bold]\n")
         # TODO: Implementar lógica para transcribir todos
@@ -158,9 +158,9 @@ def edit(agent, clip):
     Editar video con asistencia de IA.
     """
     from obs_ai.services.editor import AIVideoEditor
-    
-    editor = AIVideoEditor(agent=agent)
-    
+
+    AIVideoEditor(agent=agent)
+
     console.print(f"[bold]Iniciando edición con {agent}...[/bold]\n")
     # TODO: Implementar lógica de edición
 
@@ -173,9 +173,9 @@ def export(format, resolution):
     Exportar video final en diferentes formatos.
     """
     from obs_ai.services.exporter import VideoExporter
-    
-    exporter = VideoExporter()
-    
+
+    VideoExporter()
+
     console.print(f"[bold]Exportando video en formato {format}...[/bold]\n")
     # TODO: Implementar lógica de exportación
 
@@ -184,9 +184,9 @@ def export(format, resolution):
 def info():
     """Mostrar información del sistema y dependencias."""
     from obs_ai.utils.system import SystemInfo
-    
+
     info = SystemInfo()
-    
+
     console.print(Panel(
         f"[bold]obs-ai-workflow[/bold] v{__version__}\n\n"
         f"[bold]Python:[/bold] {info.python_version}\n"

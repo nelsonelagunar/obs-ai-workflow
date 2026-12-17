@@ -3,59 +3,59 @@ Servicios de edición de video con IA.
 """
 
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Any
 
 
 class AIVideoEditor:
     """Editor de video asistido por IA (Claude Code, Codex, Ollama)."""
-    
+
     def __init__(self, agent: str = "claude"):
         self.agent = agent
-        
+
     def prepare_context(self, project_dir: Path) -> Path:
         """
         Preparar contexto (DIRECTOR.md) para el agente de IA.
-        
+
         Args:
             project_dir: Directorio del proyecto
-            
+
         Returns:
             Ruta al DIRECTOR.md generado
         """
         project_path = Path(project_dir)
-        
+
         # Recopilar información de clips
         clips_info = []
         clips_dir = project_path / "clips"
-        
+
         if clips_dir.exists():
             for clip_dir in sorted(clips_dir.glob("clip_*")):
                 metadata_file = clip_dir / "metadata.json"
                 srt_file = clip_dir / "clip.srt"
-                
+
                 clip_data = {
                     "dir": clip_dir.name,
                     "metadata": None,
                     "subtitles": None,
                 }
-                
+
                 if metadata_file.exists():
                     import json
                     with open(metadata_file) as f:
                         clip_data["metadata"] = json.load(f)
-                
+
                 if srt_file.exists():
                     clip_data["subtitles"] = srt_file.read_text()
-                
+
                 clips_info.append(clip_data)
-        
+
         # Generar DIRECTOR.md
         director_content = self._generate_director_md(project_path.name, clips_info)
         director_file = project_path / "DIRECTOR.md"
         director_file.write_text(director_content, encoding="utf-8")
-        
+
         return director_file
-    
+
     def _generate_director_md(self, project_name: str, clips_info: list) -> str:
         """Generar contenido de DIRECTOR.md."""
         content = f"""# Proyecto: {project_name}
@@ -67,9 +67,9 @@ class AIVideoEditor:
             duration = "N/A"
             if clip["metadata"] and "duration_seconds" in clip["metadata"]:
                 duration = f"{clip['metadata']['duration_seconds']:.1f}s"
-            
+
             content += f"- **{clip['dir']}**: {duration}\n"
-        
+
         content += """
 ## Instrucciones de Edición
 
@@ -106,21 +106,21 @@ Este archivo será leído por un agente de IA (Claude Code, Codex, o Ollama)
 que ejecutará los comandos de edición necesarios usando ffmpeg y Python.
 """
         return content
-    
-    def run_agent(self, project_dir: Path, instructions: Optional[str] = None) -> Dict[str, Any]:
+
+    def run_agent(self, project_dir: Path, instructions: str | None = None) -> dict[str, Any]:
         """
         Ejecutar agente de IA para editar el video.
-        
+
         Args:
             project_dir: Directorio del proyecto
             instructions: Instrucciones adicionales (opcional)
-            
+
         Returns:
             Resultado de la edición
         """
         # Preparar contexto
         director_file = self.prepare_context(project_dir)
-        
+
         # Aquí se implementará la ejecución del agente
         # Por ahora, retornamos un placeholder
         return {
