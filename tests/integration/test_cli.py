@@ -3,7 +3,6 @@ Tests de integración para obs-ai-workflow.
 """
 
 
-
 class TestCLIIntegration:
     """Tests de integración para la CLI."""
 
@@ -12,9 +11,7 @@ class TestCLIIntegration:
         import subprocess
 
         result = subprocess.run(
-            ["python", "-m", "obs_ai.cli", "--help"],
-            capture_output=True,
-            text=True
+            ["python", "-m", "obs_ai.cli", "--help"], capture_output=True, text=True
         )
 
         assert result.returncode == 0

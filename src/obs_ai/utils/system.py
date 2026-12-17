@@ -19,11 +19,13 @@ class SystemInfo:
     def _get_python_version(self) -> str:
         """Obtener versión de Python."""
         import sys
+
         return f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
 
     def _get_os_name(self) -> str:
         """Obtener nombre del sistema operativo."""
         import platform
+
         return f"{platform.system()} {platform.release()}"
 
     @property

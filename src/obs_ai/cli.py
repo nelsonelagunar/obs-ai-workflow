@@ -36,16 +36,18 @@ def init(project_name, path):
     initializer = ProjectInitializer()
     project_path = initializer.create_project(project_name, base_path=path)
 
-    console.print(Panel.fit(
-        f"[green]✓[/green] Proyecto creado: [bold]{project_path}[/bold]\n\n"
-        f"Siguientes pasos:\n"
-        f"  1. Inicia OBS con WebSocket habilitado\n"
-        f"  2. [bold]obs-ai record --start[/bold]\n"
-        f"  3. Graba tu contenido\n"
-        f"  4. [bold]obs-ai record --stop[/bold]",
-        title="🎬 Proyecto inicializado",
-        border_style="green",
-    ))
+    console.print(
+        Panel.fit(
+            f"[green]✓[/green] Proyecto creado: [bold]{project_path}[/bold]\n\n"
+            f"Siguientes pasos:\n"
+            f"  1. Inicia OBS con WebSocket habilitado\n"
+            f"  2. [bold]obs-ai record --start[/bold]\n"
+            f"  3. Graba tu contenido\n"
+            f"  4. [bold]obs-ai record --stop[/bold]",
+            title="🎬 Proyecto inicializado",
+            border_style="green",
+        )
+    )
 
 
 @main.group()
@@ -66,13 +68,15 @@ def start():
     try:
         controller.connect()
         clip_dir = controller.start_recording()
-        console.print(Panel.fit(
-            f"[red]🔴 Grabando[/red] clip: [bold]{clip_dir.name}[/bold]\n\n"
-            f"Duración: [bold]0:00[/bold]\n"
-            f"Presiona [bold]obs-ai record --stop[/bold] cuando termines.",
-            title="Grabación en curso",
-            border_style="red",
-        ))
+        console.print(
+            Panel.fit(
+                f"[red]🔴 Grabando[/red] clip: [bold]{clip_dir.name}[/bold]\n\n"
+                f"Duración: [bold]0:00[/bold]\n"
+                f"Presiona [bold]obs-ai record --stop[/bold] cuando termines.",
+                title="Grabación en curso",
+                border_style="red",
+            )
+        )
     except Exception as e:
         console.print(f"[red]✗ Error:[/red] {e}")
         raise SystemExit(1)
@@ -90,15 +94,17 @@ def stop():
     try:
         controller.connect()
         clip_info = controller.stop_recording()
-        console.print(Panel.fit(
-            f"[green]✓ Clip guardado[/green]\n\n"
-            f"Archivos:\n"
-            f"  - screen.webm ({clip_info['screen_size']})\n"
-            f"  - webcam.webm ({clip_info['webcam_size']})\n"
-            f"Duración: [bold]{clip_info['duration']}[/bold]",
-            title="Grabación finalizada",
-            border_style="green",
-        ))
+        console.print(
+            Panel.fit(
+                f"[green]✓ Clip guardado[/green]\n\n"
+                f"Archivos:\n"
+                f"  - screen.webm ({clip_info['screen_size']})\n"
+                f"  - webcam.webm ({clip_info['webcam_size']})\n"
+                f"Duración: [bold]{clip_info['duration']}[/bold]",
+                title="Grabación finalizada",
+                border_style="green",
+            )
+        )
     except Exception as e:
         console.print(f"[red]✗ Error:[/red] {e}")
         raise SystemExit(1)
@@ -187,15 +193,17 @@ def info():
 
     info = SystemInfo()
 
-    console.print(Panel(
-        f"[bold]obs-ai-workflow[/bold] v{__version__}\n\n"
-        f"[bold]Python:[/bold] {info.python_version}\n"
-        f"[bold]OBS Studio:[/bold] {info.obs_version}\n"
-        f"[bold]ffmpeg:[/bold] {info.ffmpeg_version}\n"
-        f"[bold]Sistema:[/bold] {info.os_name}",
-        title="ℹ️ Información del sistema",
-        border_style="blue",
-    ))
+    console.print(
+        Panel(
+            f"[bold]obs-ai-workflow[/bold] v{__version__}\n\n"
+            f"[bold]Python:[/bold] {info.python_version}\n"
+            f"[bold]OBS Studio:[/bold] {info.obs_version}\n"
+            f"[bold]ffmpeg:[/bold] {info.ffmpeg_version}\n"
+            f"[bold]Sistema:[/bold] {info.os_name}",
+            title="ℹ️ Información del sistema",
+            border_style="blue",
+        )
+    )
 
 
 if __name__ == "__main__":

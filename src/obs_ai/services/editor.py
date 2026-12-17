@@ -41,6 +41,7 @@ class AIVideoEditor:
 
                 if metadata_file.exists():
                     import json
+
                     with open(metadata_file) as f:
                         clip_data["metadata"] = json.load(f)
 

@@ -1,24 +1,20 @@
 """Tests para el servicio de transcripción."""
 
 
-
 class TestWhisperTranscriber:
     """Tests para WhisperTranscriber."""
 
     def test_import(self):
         """Verificar que se puede importar WhisperTranscriber."""
         from obs_ai.services.transcriber import WhisperTranscriber
+
         assert WhisperTranscriber is not None
 
     def test_initialization(self):
         """Verificar inicialización básica."""
         from obs_ai.services.transcriber import WhisperTranscriber
 
-        transcriber = WhisperTranscriber(
-            model_size="tiny",
-            language="es",
-            device="cpu"
-        )
+        transcriber = WhisperTranscriber(model_size="tiny", language="es", device="cpu")
 
         assert transcriber.model_size == "tiny"
         assert transcriber.language == "es"

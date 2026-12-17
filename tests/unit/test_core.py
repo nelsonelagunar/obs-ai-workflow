@@ -3,13 +3,13 @@ Tests unitarios para obs-ai-workflow.
 """
 
 
-
 class TestProjectInitializer:
     """Tests para ProjectInitializer."""
 
     def test_import(self):
         """Verificar que se puede importar ProjectInitializer."""
         from obs_ai.services.project_initializer import ProjectInitializer
+
         assert ProjectInitializer is not None
 
     def test_create_project_structure(self, tmp_path):
@@ -32,6 +32,7 @@ class TestSystemInfo:
     def test_import(self):
         """Verificar que se puede importar SystemInfo."""
         from obs_ai.utils.system import SystemInfo
+
         assert SystemInfo is not None
 
     def test_python_version(self):
@@ -57,10 +58,12 @@ class TestCLI:
     def test_import(self):
         """Verificar que se puede importar el CLI."""
         from obs_ai.cli import main
+
         assert main is not None
 
     def test_version(self):
         """Verificar que la versión está definida."""
         from obs_ai import __version__
+
         assert __version__ is not None
         assert "alpha" in __version__.lower() or "dev" in __version__.lower() or "." in __version__

@@ -116,9 +116,11 @@ class WhisperTranscriber:
                 print(f"  ✓ {result['segments_count']} segmentos")
             except Exception as e:
                 print(f"  ✗ Error: {e}")
-                results.append({
-                    "clip_dir": str(clip_dir),
-                    "error": str(e),
-                })
+                results.append(
+                    {
+                        "clip_dir": str(clip_dir),
+                        "error": str(e),
+                    }
+                )
 
         return results
